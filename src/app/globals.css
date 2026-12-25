@@ -1,26 +1,471 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @theme inline {
+  --animate-mask-nature-in: mask-button-in 0.7s steps(22) forwards;
+  --animate-mask-nature-out: mask-button-out 0.7s steps(22) forwards;
+  --animate-mask-urban-in: mask-button-in 0.7s steps(29) forwards;
+  --animate-mask-urban-out: mask-button-out 0.7s steps(29) forwards;
+  --animate-mask-forest-in: mask-button-in 0.7s steps(70) forwards;
+  --animate-mask-forest-out: mask-button-out 0.7s steps(70) forwards;
+  /* Typography: Manrope for headings, Inter for body & UI, Devanagari fallback */
+  --font-sans: var(--font-inter), var(--font-devanagari), "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-devanagari), "Manrope", "Noto Sans Devanagari", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Brand & semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-text-secondary: var(--text-secondary);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-dark: var(--cobalt-dark);
+  --color-cobalt-soft: var(--cobalt-soft);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-foreground: var(--success-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-foreground: var(--danger-foreground);
+
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--danger-soft);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar tokens */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Restrained radius scale (--radius = 6px) */
+  --radius-sm: calc(var(--radius) - 2px); /* 4px */
+  --radius-md: var(--radius);             /* 6px */
+  --radius-lg: calc(var(--radius) + 2px); /* 8px */
+  --radius-xl: calc(var(--radius) + 4px); /* 10px */
+  --radius-2xl: calc(var(--radius) + 6px);
+  --radius-3xl: calc(var(--radius) + 8px);
+  --radius-4xl: 9999px;
+
+  /* Consistent control & table sizing tokens */
+  --spacing-control-sm: var(--control-h-sm);
+  --spacing-control: var(--control-h);
+  --spacing-control-lg: var(--control-h-lg);
+  --spacing-table-head: var(--table-head-h);
+  --spacing-table-row: var(--table-row-h);
+  --spacing-table-row-compact: var(--table-row-h-compact);
+
+  /* Restrained shadow scale */
+  --shadow-xs: 0 1px 2px 0 rgb(32 40 36 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(32 40 36 / 0.06), 0 1px 2px -1px rgb(32 40 36 / 0.04);
+  --shadow-md: 0 4px 12px -2px rgb(32 40 36 / 0.08), 0 2px 4px -2px rgb(32 40 36 / 0.04);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --button-py-sm: 0.375rem;
+  --button-px-sm: 0.75rem;
+  --button-text-sm: 0.75rem;
+  --button-leading-sm: 1rem;
+  --button-radius-sm: var(--radius-sm);
+  --button-py-md: 0.625rem;
+  --button-px-md: 1rem;
+  --button-text-md: 0.875rem;
+  --button-leading-md: 1.25rem;
+  --button-radius-md: var(--radius-md);
+  --button-py-lg: 0.75rem;
+  --button-px-lg: 1.5rem;
+  --button-text-lg: 1rem;
+  --button-leading-lg: 1.5rem;
+  --button-radius-lg: var(--radius-lg);
+
+  /* CityCare Pharmacy — cobalt leads; green is reserved for stock status. */
+  --primary: #2858e8;
+  --primary-dark: #1740bb;
+  --primary-soft: #edf2ff;
+  --primary-soft-foreground: #173caa;
+  --primary-foreground: #ffffff;
+
+  /* Cobalt is the editorial accent; pharmacy green remains the trust/status color. */
+  --cobalt: #2858e8;
+  --cobalt-dark: #1740bb;
+  --cobalt-soft: #edf2ff;
+
+  /* Warm-neutral canvas & white surfaces */
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --foreground: #172033;
+  --text-secondary: #657087;
+
+  --card: #ffffff;
+  --card-foreground: #202824;
+  --popover: #ffffff;
+  --popover-foreground: #202824;
+
+  --secondary: #eef1f7;
+  --secondary-foreground: #172033;
+  --muted: #eef1f7;
+  --muted-foreground: #58647a;
+  --accent: #edf2ff;
+  --accent-foreground: #173caa;
+
+  /* Semantic status palette */
+  --success: #218653;
+  --success-soft: #edf6f0;
+  --success-foreground: #1b6e44;
+
+  --warning: #b7791f;
+  --warning-soft: #fcf6ea;
+  --warning-foreground: #8d5c13;
+
+  --danger: #c03939;
+  --danger-soft: #fcefee;
+  --danger-foreground: #a62e2e;
+  --destructive-foreground: #ffffff;
+
+  /* Hairlines & controls */
+  --border: #e5e9e5;
+  --border-strong: #cdd4ce;
+  --input: #cbd3cc;
+  --ring: #2858e8;
+
+  /* Restrained geometry */
+  --radius: 0.375rem; /* 6px base */
+
+  /* Standardized sizing system */
+  --control-h-sm: 2rem;      /* 32px */
+  --control-h: 2.25rem;      /* 36px */
+  --control-h-lg: 2.5rem;    /* 40px */
+
+  --table-head-h: 2.5rem;        /* 40px */
+  --table-row-h: 2.75rem;        /* 44px */
+  --table-row-h-compact: 2.25rem;/* 36px */
+
+  --icon-sm: 0.875rem; /* 14px */
+  --icon-md: 1rem;     /* 16px */
+  --icon-lg: 1.25rem;  /* 20px */
+
+  /* Cobalt-led chart ramp with quiet neutral supports. */
+  --chart-1: #2858e8;
+  --chart-2: #6d8cf0;
+  --chart-3: #657087;
+  --chart-4: #aab9e8;
+  --chart-5: #d9e0f4;
+
+  /* Sidebar */
+  --sidebar: #111b31;
+  --sidebar-foreground: #edf2fb;
+  --sidebar-primary: #5f82ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1b2945;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #263653;
+  --sidebar-ring: #89a4ff;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary-soft selection:text-primary-dark;
+    font-size: 0.975rem;
+    line-height: 1.65;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight text-foreground;
+  }
+
+  h1 {
+    text-wrap: balance;
+  }
+
+  /* Consistent keyboard focus ring across native interactive elements */
+  :is(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes mask-button-in {
+  from { mask-position: 0 0; -webkit-mask-position: 0 0; }
+  to { mask-position: 100% 0; -webkit-mask-position: 100% 0; }
+}
+
+@keyframes mask-button-out {
+  from { mask-position: 100% 0; -webkit-mask-position: 100% 0; }
+  to { mask-position: 0 0; -webkit-mask-position: 0 0; }
+}
+
+@keyframes page-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: page-fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Consistent tabular alignment for quantities, batch counts, and prices */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-pulse,
+  .animate-spin {
+    animation: none;
+  }
+}
+
+@keyframes glass-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+.hero-glass-drift {
+  animation: glass-drift 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glass-drift {
+    animation: none;
+  }
+}
+
+/* Multilingual script & RTL typography support (Urdu, Kashmiri, Sindhi) */
+:root[lang="hi"],
+:root[lang="mr"],
+:root[lang="ne"],
+:root[lang="sa"],
+:root[lang="mai"],
+:root[lang="kok"],
+:root[lang="brx"],
+:root[lang="doi"],
+:root[lang="bho"] {
+  --font-sans: var(--font-devanagari), var(--font-inter), "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-devanagari), var(--font-manrope), "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root[dir="rtl"] {
+  --font-sans: "Noto Nastaliq Urdu", "Noto Sans Arabic", var(--font-inter), "Segoe UI", Tahoma, sans-serif;
+  --font-heading: "Noto Sans Arabic", var(--font-manrope), "Segoe UI", Tahoma, sans-serif;
+}
+
+@media print {
+  @page {
+    size: 4in 6in portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 4in !important;
+    min-width: 4in !important;
+    height: 6in !important;
+    min-height: 6in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #qr-print-root,
+  #qr-print-root * {
+    visibility: visible !important;
+  }
+
+  #qr-print-root {
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    display: block !important;
+    width: 4in !important;
+    height: 6in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .qr-standee {
+    box-sizing: border-box;
+    display: flex;
+    width: 4in;
+    height: 6in;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.3in;
+    overflow: hidden;
+    border: 1.5pt solid #2858e8;
+    background: #fff;
+    color: #202824;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  .qr-standee-brand {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.12in;
+    padding-bottom: 0.14in;
+    border-bottom: 0.7pt solid #e5e9e5;
+    text-align: left;
+  }
+
+  .qr-standee-mark {
+    display: flex;
+    width: 0.34in;
+    height: 0.34in;
+    align-items: center;
+    justify-content: center;
+    background: #2858e8;
+    color: #fff;
+    font-size: 20pt;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .qr-standee-name {
+    color: #173caa;
+    font-family: Arial, sans-serif;
+    font-size: 14pt;
+    font-weight: 700;
+  }
+
+  .qr-standee-kicker {
+    margin: 0.16in 0 0;
+    color: #58635c;
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: 1.15pt;
+  }
+
+  .qr-standee-code {
+    display: block;
+    width: 2.52in;
+    height: 2.52in;
+    margin: 0.12in auto 0.12in;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .qr-standee h1 {
+    margin: 0.04in 0 0;
+    color: #173caa;
+    font-family: Arial, sans-serif;
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 0.4pt;
+    line-height: 1.2;
+  }
+
+  .qr-standee-description {
+    max-width: 2.8in;
+    margin: 0.1in 0 0;
+    color: #58635c;
+    font-size: 8pt;
+    line-height: 1.45;
+  }
+
+  .qr-standee-rule {
+    width: 0.38in;
+    height: 2pt;
+    margin: 0.13in auto 0.1in;
+    background: #2858e8;
+  }
+
+  .qr-standee-url {
+    max-width: 3in;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #202824;
+    font-size: 6.8pt;
+  }
+
+  .qr-standee-demo {
+    margin: auto 0 0;
+    color: #707b74;
+    font-size: 5.4pt;
+    font-weight: 600;
+    letter-spacing: 0.55pt;
+  }
+}
+
+#qr-print-root {
+  display: none;
 }
